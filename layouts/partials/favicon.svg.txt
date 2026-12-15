@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="808 246 356 356">
+  <clipPath id="circle"><circle cx="986" cy="424" r="178"/></clipPath>
+  <image width="1920" height="1080" clip-path="url(#circle)" href="data:image/jpeg;base64,{{ readFile "static/daredevil.jpg" | base64Encode }}"/>
+</svg>

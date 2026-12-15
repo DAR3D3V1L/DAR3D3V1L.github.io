@@ -6,7 +6,8 @@
 <title>{{ .Site.Title }}</title>
 <meta name="description" content="Devansh Prajapati’s portfolio of AI tools and backend projects, including TIGuard and AlgoInspect.">
 <link rel="stylesheet" href="style.css?v={{ md5 (readFile "static/style.css") }}">
-<link rel="icon" href="mark.svg">
+{{ $icon := resources.FromString "daredevil-icon.svg" (partial "favicon.svg.txt" .) | fingerprint }}
+<link rel="icon" type="image/svg+xml" sizes="any" href="{{ $icon.RelPermalink }}">
 <script src="main.js" defer></script>
 </head>
 <body id="home">
