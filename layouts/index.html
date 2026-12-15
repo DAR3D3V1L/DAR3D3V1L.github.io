@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ .Site.Title }}</title>
+<meta name="description" content="Devansh Prajapati’s portfolio of AI tools and backend projects, including TIGuard and AlgoInspect.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="mark.svg">
+<script src="main.js" defer></script>
+</head>
+<body id="home">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="logo" href="#home" aria-label="Devansh Prajapati home">dp<span>.</span></a>
+<nav id="nav"><a href="#home" class="active">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<a class="resume btn" href="{{ .Site.Params.github }}">GitHub <svg><use href="#up"/></svg></a>
+<button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle menu">☰</button>
+</div></header>
+<main>
+<section class="hero wrap">
+<div class="intro">
+<div class="status"><i></i>Open to internships</div>
+<h1>Hi, I’m <br><span>Devansh<em>.</em><svg viewBox="0 0 400 26" preserveAspectRatio="none"><path d="M5 21Q155 -6 394 13Q242 9 120 23"/></svg></span></h1>
+<p>I’m a <strong>software engineer</strong> building AI tools and backend systems in Greater Noida, India.</p>
+<div class="actions"><a class="btn primary" href="#projects">View projects <svg><use href="#down"/></svg></a><a class="text" href="#contact">Get in touch <svg><use href="#up"/></svg></a></div>
+</div>
+<img class="heroArt" src="developer.svg" width="520" height="490" alt="Illustration of a developer with headphones working on a laptop">
+</section>
+<section id="projects" class="wrap section">
+<div class="heading"><h2>Selected projects<span>.</span></h2><a class="text" href="{{ .Site.Params.github }}">GitHub <svg><use href="#up"/></svg></a></div>
+<div class="grid">{{ range .Site.Data.projects }}
+<article>
+<div class="art {{ .art }}"><img src="{{ .art }}.svg" alt="" loading="lazy"></div>
+<div class="info"><h3><a href="{{ $.Site.Params.github }}/{{ .name }}">{{ .name }} <svg><use href="#up"/></svg></a></h3>
+<p>{{ .summary }}</p><ul>{{range .stack}}<li>{{ . }}</li>{{end}}</ul>
+<details><summary>Project notes</summary><p>{{ .detail }}</p></details></div>
+</article>{{ end }}</div>
+</section>
+<section id="about" class="wrap section split"><h2>About me<span>.</span></h2>
+<div><p>I’m Devansh Prajapati, a computer science student at Galgotias University specializing in AI and machine learning. I graduate in May 2027.</p>
+<p>I like building tools that make software easier to understand. That’s what drew me to explaining algorithms with AlgoInspect and tracing AI agent decisions with TIGuard.</p>
+<p>I’ve solved 150+ data structures and algorithms problems and presented a working prototype in Round 2 of Smart India Hackathon 2024.</p>
+<ul>{{range slice "Python" "Java" "TypeScript" "SQL" "FastAPI" "React" "Next.js" "scikit-learn" "Git"}}<li>{{.}}</li>{{end}}</ul></div></section>
+<section id="contact" class="wrap section">
+<h2>Get in touch<span>.</span></h2><p>I’m looking for software engineering internships in AI and backend development.</p>
+<div class="actions"><a class="btn primary" href="{{ .Site.Params.linkedin }}">Connect on LinkedIn <svg><use href="#up"/></svg></a>
+
+<a class="text" href="{{ .Site.Params.github }}">GitHub <svg><use href="#up"/></svg></a></div>
+</section></main>
+<footer class="wrap">© {{ now.Year }} Devansh Prajapati<a href="#home">Back to top ↑</a></footer>
+</body></html>
+

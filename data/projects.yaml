@@ -1,0 +1,10 @@
+- name: TIGuard
+  summary: A tool that checks for prompt injection in the text AI agents receive from external tools.
+  stack: [Python, FastAPI, Next.js]
+  art: shield
+  detail: I combined MiniLM embeddings with a Random Forest classifier and built a dashboard for reviewing flagged responses. On an external test set, the prototype caught 11 of 72 injections. That gap is why it runs in monitoring mode by default.
+- name: AlgoInspect
+  summary: An AI code reviewer that explains algorithm choices, time complexity and memory use.
+  stack: [React, JavaScript, Groq API]
+  art: code
+  detail: I connected a React interface to Llama 3.3 70B through Groq. The analyzer suggests optimizations and flags edge cases. A local history view lets programmers compare solutions across practice sessions.

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 490">
+<defs>
+<pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#1d1c1a" opacity=".35"/></pattern>
+<path id="star" d="M0-21Q3-3 17 0Q3 3 0 21Q-3 3-17 0Q-3-3 0-21Z"/>
+</defs>
+<circle cx="274" cy="259" r="187" fill="#ffd376"/>
+<path d="M290 76a186 186 0 0 1 99 336L260 395Z" fill="url(#dots)"/>
+<g stroke="#1d1c1a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<use href="#star" x="416" y="96" fill="#ff694b"/>
+<use href="#star" x="84" y="244" fill="#fffaf1"/>
+<use href="#star" x="471" y="308" fill="#1d1c1a"/>
+<path d="M53 146l-26 11 20 18m46-39 26 17-22 14m-17-46-20 68" transform="rotate(-12 72 155)" stroke-width="6"/>
+<path d="M420 228c34-1 72-39 53-51s-33 53 28 69" stroke-dasharray="5 8" stroke-width="3"/>
+<path d="m486 252 16-6-9-14M148 81l-14-15m38-2-5-19m-40 61-20-6"/>
+<!-- Hood, neck and sleeves -->
+<path fill="#ff714f" d="M161 439q-2-98 68-134l62-39q74-38 103 21 10 20-11 38 49 31 51 114Z"/>
+<path fill="#ffaf81" d="M229 248v61q9 47 66 8l30-29-21-73Z"/>
+<path fill="#1d1c1a" d="M231 267v37q57 3 72-60Z"/>
+<path fill="#ff714f" d="M344 274q-45 11-90 65 44-32 100-30l29 16M254 339q-32-8-38-30"/>
+<path d="m270 333-3 44m19-48 2 56M383 329q-25 2-43 40m67 14-20 20"/>
+<!-- Hair and face -->
+<path fill="#1d1c1a" d="M170 150q-47-16-16-53-3 19 20 11-21-41 25-53-14 27 11 23 22-48 82-29 43-12 59 30 39-1 38 43 24 27 0 58-2 65-72 80Z"/>
+<path fill="#ffba8b" d="M191 118q-27 23-24 75l-9 29q-2 13 14 13 5 56 50 55 53 0 75-39 35 8 45-23 7-36-27-29l-10-69-67-30Z"/>
+<path fill="#1d1c1a" d="M166 140q52 13 88-25-7 25-24 31 37 2 51-25 0 47 25 58l-3 27 13 1 40-45-40-69-116-5Z"/>
+<path d="M167 164q9-8 24-4m29-2q18-11 33 0" stroke-width="6"/>
+<g stroke-width="5"><circle cx="177" cy="192" r="26"/><circle cx="244" cy="193" r="30"/><path d="M204 190q5-5 10 0m60-3 38-5"/></g>
+<g fill="#1d1c1a"><ellipse cx="174" cy="194" rx="3" ry="7"/><ellipse cx="236" cy="195" rx="3" ry="7"/></g>
+<path d="m200 205-10 18 12 2m-3 22q18 8 32-9" stroke-width="3.5"/>
+<path d="M245 231l3-6m5 6 3-6m5 5 3-6" stroke="#e98461" stroke-width="3"/>
+<!-- Headphones -->
+<path d="M213 78C257 8 377 40 365 178l-24 15C350 65 267 46 213 78Z" fill="#fffaf1"/>
+<g transform="rotate(9 336 203)">
+<rect x="305" y="157" width="65" height="98" rx="30" fill="#1d1c1a"/>
+<rect x="320" y="158" width="55" height="91" rx="26" fill="#fffaf1"/>
+<rect x="337" y="177" width="27" height="54" rx="14" fill="#ff714f"/>
+</g>
+<path d="M350 249q6 36-31 69t6 95" stroke-width="3"/>
+<!-- Laptop and desk -->
+<path fill="#1d1c1a" d="M48 290h191q11 0 14 12l35 128H77L39 302q-3-12 9-12Z"/>
+<path fill="#fffaf1" d="M39 290h190q11 0 14 12l35 128H68L30 302q-3-12 9-12Z"/>
+<path fill="#ff694b" d="M123 354c-2-23 23-23 29-10 9-16 31-10 30 8 0 13-19 25-25 30-7-4-32-16-34-28Z"/>
+<path fill="#fffaf1" d="M68 426h274q0 14-15 14H82q-11 0-14-14Z"/>
+<path d="M21 441h472m-394 15h258m25 0h43"/>
+<!-- Coffee cup -->
+<path fill="#fffaf1" d="M441 371q52-5 37 28-7 14-35 11v-12q26 1 23-12-2-5-23-2Z"/>
+<path fill="#a7dfc6" d="M374 360h80l-6 66q-1 14-18 14h-34q-16 0-17-15Z"/>
+<path d="M397 390v6m26-6v6m-20 11q7 6 14 0m-16-62c-13-14 12-16 2-31m19 31c-10-10 10-14 4-24" stroke-width="3"/>
+</g></svg>
