@@ -11,8 +11,9 @@ header{position:sticky;top:0;background:var(--paper);z-index:5;border-bottom:1px
 .bar,nav,.btn,.actions,.text,.heading,footer,h3 a{display:flex;align-items:center}
 .bar,.heading,footer,h3 a{justify-content:space-between}
 .bar{height:82px}
-.logo{font:bold 42px/1 Arial;letter-spacing:-4px;padding-bottom:8px}
-.logo span,h2 span,em{color:var(--accent);font-style:normal}
+.logo{display:block;width:54px;aspect-ratio:1;border-radius:50%;overflow:hidden;flex:none}
+.logo img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.32)}
+h2 span,em{color:var(--accent);font-style:normal}
 nav{gap:40px;margin-left:72px}
 nav a,.btn,.text,summary{font-size:16px;font-weight:600}
 nav a{position:relative}
@@ -65,7 +66,7 @@ nav{margin:0;gap:22px}
 @media(max-width:730px){
 .wrap{width:88%}
 .bar{height:68px}
-.logo{font-size:36px}
+.logo{width:46px}
 .resume{margin-left:auto;padding:8px 12px}
 .menu{display:block;border:none;background:none;font-size:25px;margin-left:12px;color:inherit}
 nav{display:none;position:absolute;top:68px;left:0;width:100%;background:var(--paper);padding:24px;border-bottom:1px solid var(--line)}
