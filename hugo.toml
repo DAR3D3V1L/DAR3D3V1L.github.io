@@ -1,6 +1,6 @@
 baseURL = "https://dar3d3v1l.github.io/"
 relativeURLs = true
-title = "Devansh Prajapati — Software Engineer"
+title = "DAR3D3V1L"
 languageCode = "en-in"
 disableKinds = ["taxonomy","term","section","RSS","sitemap"]
 [params]

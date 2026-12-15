@@ -87,3 +87,21 @@ h2{font-size:8vw}
 footer{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.tools{display:flex;align-items:center;gap:14px}
+.theme{display:grid;place-items:center;width:42px;height:42px;background:none;border:1px solid var(--line);color:inherit;border-radius:50%}
+.theme:hover{border-color:var(--ink)}
+.theme svg{width:22px;height:22px}
+.sun,[data-theme=dark] .moon{display:none}
+[data-theme=dark] .sun{display:inline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+[data-theme=dark]{color-scheme:dark;--paper:#19191e;--ink:#fff6e9;--accent:#ff8468;--line:#45454f}
+[data-theme=dark] p{color:#d1cfcf}
+[data-theme=dark] .primary{color:#181719;border-color:var(--accent);box-shadow:3px 4px #913f32}
+[data-theme=dark] .status i{background:#79dead;box-shadow:0 0 0 4px #254439}
+[data-theme=dark] article{background:#24242c;border-color:var(--line)}
+[data-theme=dark] .art,[data-theme=dark] li{border-color:#54545f}
+[data-theme=dark] .shield{background:#7566a6}
+[data-theme=dark] .code{background:#478577}
+[data-theme=dark] .heroArt{filter:drop-shadow(0 0 1px #fffaf1)}
+@media(max-width:730px){.tools{gap:10px}.menu{margin:0;padding:4px}.theme{width:38px;height:38px}}

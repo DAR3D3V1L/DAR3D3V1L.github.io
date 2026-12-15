@@ -21,3 +21,18 @@ addEventListener('scroll', markSection, {passive:true})
 markSection()
 
 addEventListener('hashchange', markSection)
+
+const themeButton = document.querySelector('.theme')
+function syncButton() {
+  const dark = document.documentElement.dataset.theme === 'dark'
+  themeButton.setAttribute('aria-pressed', String(dark))
+  themeButton.title = dark ? 'Switch to light mode' : 'Switch to dark mode'
+}
+themeButton.addEventListener('click', () => {
+  preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+  try { localStorage.setItem('theme', preference) } catch {}
+  applyTheme()
+  syncButton()
+})
+scheme.addEventListener('change', syncButton)
+syncButton()
