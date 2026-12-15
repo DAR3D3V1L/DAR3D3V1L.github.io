@@ -1,0 +1,16 @@
+<div class="more">
+{{ range .Site.Data.more }}
+<a class="repo" href="{{ $.Site.Params.github }}/{{ .name }}">
+<div><h3>{{ .name }}</h3><p>{{ .summary }}</p></div>
+<ul>{{ range .stack }}<li>{{ . }}</li>{{ end }}</ul>
+<svg aria-hidden="true"><use href="#up"/></svg></a>
+{{ end }}
+</div>
+</section>
+<section id="blog" class="wrap section">
+<div class="heading"><h2>Blog<span>.</span></h2><a class="text" href="{{ .Site.Params.medium }}">Medium <svg><use href="#up"/></svg></a></div>
+{{ range .Site.Data.posts }}
+<a class="post" href="{{ $.Site.Params.medium }}/{{ .slug }}">
+<time datetime="{{ .date }}">{{ time.Format "02 Jan 2006" .date }}</time>
+<h3>{{ .title }}</h3><svg aria-hidden="true"><use href="#up"/></svg>
+</a>{{ end }}

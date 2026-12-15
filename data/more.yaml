@@ -1,0 +1,9 @@
+- name: HireSphere
+  summary: Job seekers can search by title or location, save openings and apply. Recruiters can post jobs and review applications.
+  stack: [Java, Spring Boot, MySQL]
+- name: Workloom
+  summary: Team leads assign tasks and spot overdue work. Each member sees their own priorities and updates progress.
+  stack: [Next.js, Prisma, PostgreSQL]
+- name: LazyUpdate
+  summary: One command refreshes package lists, upgrades packages and clears unused dependencies and cached files.
+  stack: [Bash, Debian, Ubuntu]

@@ -14,7 +14,7 @@ const links = [...nav.querySelectorAll('a')]
 function markSection() {
   const end = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
   const about = document.querySelector('#about').getBoundingClientRect().top
-  const current = end && location.hash === '#about' && about >= 0 ? links[2] : end ? links.at(-1) : links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top <= 150).pop()
+  const current = end && location.hash === '#about' && about >= 0 ? links.find(a => a.hash === '#about') : end ? links.at(-1) : links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top <= 150).pop()
   links.forEach(a => a.classList.toggle('active', a === current))
 }
 addEventListener('scroll', markSection, {passive:true})
@@ -36,3 +36,4 @@ themeButton.addEventListener('click', () => {
 })
 scheme.addEventListener('change', syncButton)
 syncButton()
+

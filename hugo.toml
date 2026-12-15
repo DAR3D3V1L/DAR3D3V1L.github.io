@@ -6,3 +6,4 @@ disableKinds = ["taxonomy","term","section","RSS","sitemap"]
 [params]
 github = "https://github.com/DAR3D3V1L"
 linkedin = "https://www.linkedin.com/in/devansharya"
+medium = "https://medium.com/@d4r3d3v1l"
