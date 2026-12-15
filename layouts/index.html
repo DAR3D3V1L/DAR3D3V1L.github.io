@@ -50,13 +50,13 @@
 </section>
 <section id="projects" class="wrap section">
 <div class="heading"><h2>Selected projects<span>.</span></h2><a class="text" href="{{ .Site.Params.github }}">GitHub <svg><use href="#up"/></svg></a></div>
-<div class="grid">{{ range .Site.Data.projects }}
+<div class="grid">{{ range (append .Site.Data.more .Site.Data.projects) }}
 <article>
 <div class="art {{ .art }}"><img src="{{ .art }}.svg" alt="" loading="lazy"></div>
 <div class="info"><h3><a href="{{ $.Site.Params.github }}/{{ .name }}">{{ .name }} <svg><use href="#up"/></svg></a></h3>
 <p>{{ .summary }}</p><ul>{{range .stack}}<li>{{ . }}</li>{{end}}</ul>
 <details><summary>Project notes</summary><p>{{ .detail }}</p></details></div>
-</article>{{ end }}</div>{{ partial "writing.html" . }}
+</article>{{ end }}</div></section>{{ partial "writing.html" . }}
 </section>
 <section id="about" class="wrap section split"><h2>About me<span>.</span></h2>
 <div><p>I’m Devansh Prajapati, a computer science student at Galgotias University specializing in AI and machine learning. I graduate in May 2027.</p>

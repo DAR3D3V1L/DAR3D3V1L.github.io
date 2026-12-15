@@ -1,9 +1,15 @@
 - name: HireSphere
+  art: briefcase
+  detail: I used Spring Security to separate recruiter and applicant access. Thymeleaf renders the pages, and Hibernate stores job listings and applications in MySQL.
   summary: Job seekers can search by title or location, save openings and apply. Recruiters can post jobs and review applications.
   stack: [Java, Spring Boot, MySQL]
 - name: Workloom
+  art: board
+  detail: The dashboard groups tasks by status and team member. Prisma connects the app to PostgreSQL in production and SQLite for local development.
   summary: Team leads assign tasks and spot overdue work. Each member sees their own priorities and updates progress.
   stack: [Next.js, Prisma, PostgreSQL]
 - name: LazyUpdate
+  art: terminal
+  detail: I bundled routine APT maintenance into a Bash script for Debian and Ubuntu and tested it on Ubuntu.
   summary: One command refreshes package lists, upgrades packages and clears unused dependencies and cached files.
   stack: [Bash, Debian, Ubuntu]
