@@ -128,6 +128,7 @@ footer{font-size:12px}
 .socials{gap:20px}
 .socials .text{border:2px solid var(--ink);border-radius:10px;padding:10px 19px;gap:10px;background:var(--paper);text-decoration:none}
 .socials .text:hover{background:var(--accent);color:var(--ink);transform:translate(-2px,-2px);box-shadow:4px 4px var(--ink)}
+.socials .btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px var(--ink)}
 @media(max-width:970px){
 .post{grid-template-columns:1fr 24px;gap:12px}
 .repo svg,.post svg{grid-column:2;grid-row:1;align-self:start}
