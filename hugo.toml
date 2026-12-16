@@ -1,6 +1,6 @@
 baseURL = "https://dar3d3v1l.github.io/"
 relativeURLs = true
-title = "Devansh Prajapati | AI and Backend Developer"
+title = "d4r3d3v1l"
 languageCode = "en-in"
 enableRobotsTXT = true
 disableKinds = ["taxonomy","term","section","RSS"]
