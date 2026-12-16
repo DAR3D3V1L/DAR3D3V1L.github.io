@@ -126,6 +126,7 @@ footer{font-size:12px}
 .post:hover h3{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px}
 .socials svg{width:24px;height:24px;stroke:none;fill:currentColor}
 .socials{gap:20px}
+.socials>a{width:185px;justify-content:center}
 .socials .btn.primary{background:var(--paper);color:var(--ink);box-shadow:none}
 .socials .btn.primary:hover{background:var(--accent);color:var(--ink);box-shadow:4px 4px var(--ink)}
 .socials .text{border:2px solid var(--ink);border-radius:10px;padding:10px 19px;gap:10px;background:var(--paper);text-decoration:none}
@@ -150,3 +151,4 @@ nav{gap:18px;margin:0}
 .grid article:last-child:nth-child(odd) .art{height:100%;min-height:265px;border-bottom:none;border-right:2px solid}
 .grid article:last-child:nth-child(odd) .info{align-self:center}
 }
+@media(max-width:730px){.socials>a{width:auto;flex:1 1 0;min-width:0;padding-left:10px;padding-right:10px}}
