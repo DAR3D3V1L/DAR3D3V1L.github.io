@@ -3,6 +3,8 @@
 html{scroll-behavior:smooth;scroll-padding-top:82px}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Arial,sans-serif}
 a{color:inherit;text-decoration:none}
+a:not(.logo){transition:transform .2s ease,box-shadow .2s ease,color .2s ease}
+a:not(.logo):hover{transform:translateY(-3px)}
 button,summary{cursor:pointer}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .symbols{position:absolute;width:0;height:0}
@@ -20,6 +22,7 @@ nav a{position:relative}
 nav .active:after{content:'';position:absolute;bottom:-6px;height:3px;left:0;right:0;background:var(--accent);border-radius:100% 10%;transform:rotate(-2deg)}
 .btn{border:2px solid;border-radius:10px;padding:10px 19px;gap:12px;width:fit-content;line-height:1.25;transition:.18s}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px var(--ink)}
+.text:hover,.about-links a:hover,.socials a:hover,.post:hover,.heading>a:hover{box-shadow:0 4px 0 var(--accent)}
 .menu{display:none}
 .hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:48px 0 57px;gap:3%}
 .heroArt{width:100%;height:auto}
