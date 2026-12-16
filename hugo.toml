@@ -1,9 +1,13 @@
 baseURL = "https://dar3d3v1l.github.io/"
 relativeURLs = true
-title = "DAR3D3V1L"
+title = "Devansh Prajapati | AI and Backend Developer"
 languageCode = "en-in"
-disableKinds = ["taxonomy","term","section","RSS","sitemap"]
+enableRobotsTXT = true
+disableKinds = ["taxonomy","term","section","RSS"]
 [params]
+description = "Portfolio of Devansh Prajapati, a computer science student building AI tools, backend systems and developer-focused applications."
+author = "Devansh Prajapati"
+siteImage = "https://dar3d3v1l.github.io/developer.svg"
 github = "https://github.com/DAR3D3V1L"
 linkedin = "https://www.linkedin.com/in/devansharya"
 medium = "https://medium.com/@d4r3d3v1l"

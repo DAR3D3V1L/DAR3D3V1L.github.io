@@ -4,7 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ .Site.Title }}</title>
-<meta name="description" content="Devansh Prajapati’s portfolio of AI tools and backend projects, including TIGuard and AlgoInspect.">
+<meta name="description" content="{{ .Site.Params.description }}">
+<meta name="author" content="{{ .Site.Params.author }}">
+<meta name="robots" content="index, follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#fffaf1">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="{{ .Site.Title }}">
+<meta property="og:description" content="{{ .Site.Params.description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DAR3D3V1L">
+<meta property="og:image" content="{{ .Site.Params.siteImage }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ .Site.Title }}">
+<meta name="twitter:description" content="{{ .Site.Params.description }}">
+<meta name="twitter:image" content="{{ .Site.Params.siteImage }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "{{ .Site.Params.author }}",
+  "url": "{{ .Site.BaseURL }}",
+  "jobTitle": "Computer Science Student",
+  "description": "{{ .Site.Params.description }}",
+  "sameAs": [
+    "{{ .Site.Params.github }}",
+    "{{ .Site.Params.linkedin }}",
+    "{{ .Site.Params.medium }}"
+  ]
+}
+</script>
 <script>
   let preference
   try { preference = localStorage.getItem('theme') } catch {}
