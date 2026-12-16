@@ -47,6 +47,12 @@ article{border:2px solid;border-radius:20px;overflow:hidden;background:#fffdf8}
 .code{background:#a7dfc6}
 .art img{height:240px;width:95%;transition:.25s}
 article:hover img{transform:translateY(-4px)}
+.grid article{animation:card-in .7s cubic-bezier(.2,.8,.2,1) both}
+.grid article:nth-child(2){animation-delay:.08s}.grid article:nth-child(3){animation-delay:.16s}
+.grid article:nth-child(4){animation-delay:.24s}.grid article:nth-child(5){animation-delay:.32s}
+@keyframes card-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.grid article:hover{transform:translateY(-7px);box-shadow:0 12px 0 var(--ink);transition:transform .22s ease,box-shadow .22s ease}
+.grid article:hover .art img{transform:translateY(-8px) scale(1.04)}
 .info{padding:24px 28px}
 h3{font-size:32px;letter-spacing:-.05em}
 h3 svg{width:28px;height:28px}
@@ -54,6 +60,9 @@ ul{display:flex;gap:8px;list-style:none;flex-wrap:wrap;padding:0}
 li{font:14px/1.5 monospace;border:1px solid #c8c5bb;border-radius:6px;padding:4px 8px}
 .split{grid-template-columns:1fr 1.55fr}
 .split p,#contact p{margin:0 0 16px;font-size:19px}
+.about-links{display:flex;gap:20px;align-items:center;flex-wrap:wrap;grid-column:2;margin-top:6px}
+.about-links a{display:flex;align-items:center;gap:6px;font-weight:700}
+.about-links svg{width:17px;height:17px}
 #contact h2,details p{margin:16px 0}
 footer{font-size:14px;padding:25px 0}
 @media(max-width:900px){
@@ -87,6 +96,7 @@ h2{font-size:8vw}
 footer{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.grid article{animation:none}.grid article:hover{transform:none;box-shadow:none}}
 
 .tools{display:flex;align-items:center;gap:14px}
 .theme{display:grid;place-items:center;width:42px;height:42px;background:none;border:1px solid var(--line);color:inherit;border-radius:50%}
