@@ -126,10 +126,10 @@ footer{font-size:12px}
 .post:hover h3{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px}
 .socials svg{width:24px;height:24px;stroke:none;fill:currentColor}
 .socials{gap:20px}
-.socials>a{width:185px;justify-content:center}
-.socials .btn.primary{background:var(--paper);color:var(--ink);box-shadow:none}
+.socials>a{width:150px;justify-content:center}
+.socials .btn.primary{background:var(--paper);color:var(--ink);box-shadow:none;padding:10px 12px}
 .socials .btn.primary:hover{background:var(--accent);color:var(--ink);box-shadow:4px 4px var(--ink)}
-.socials .text{border:2px solid var(--ink);border-radius:10px;padding:10px 19px;gap:10px;background:var(--paper);text-decoration:none}
+.socials .text{border:2px solid var(--ink);border-radius:10px;padding:10px 12px;gap:8px;background:var(--paper);text-decoration:none}
 .socials .text:hover{background:var(--accent);color:var(--ink);transform:translate(-2px,-2px);box-shadow:4px 4px var(--ink)}
 .socials .btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px var(--ink)}
 @media(max-width:970px){
