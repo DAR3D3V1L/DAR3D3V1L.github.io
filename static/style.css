@@ -39,7 +39,7 @@ strong{color:var(--ink)}
 .primary{background:var(--accent);padding:15px 22px;box-shadow:3px 4px var(--ink)}
 .primary:hover{box-shadow:5px 6px var(--ink)}
 .text{gap:7px}
-.text:hover,nav a:hover,h3 a:hover,summary:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px}
+nav a:hover,h3 a:hover,summary:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px}
 .section,footer{border-top:1px solid var(--line);padding:50px 0 70px}
 h2{font-size:clamp(36px,4vw,54px);line-height:1.1;letter-spacing:-.062em}
 .heading{margin-bottom:32px}
