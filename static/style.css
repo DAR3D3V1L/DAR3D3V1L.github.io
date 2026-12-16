@@ -12,7 +12,7 @@ header{position:sticky;top:0;background:var(--paper);z-index:5;border-bottom:1px
 .bar,.heading,footer,h3 a{justify-content:space-between}
 .bar{height:82px}
 .logo{display:block;width:54px;aspect-ratio:1;border-radius:50%;overflow:hidden;flex:none}
-.logo{background:#d9000c url("daredevil.jpg") 51.5% 34% / 540% auto no-repeat;box-shadow:0 0 0 2px var(--ink)}
+.logo{background:#d9000c url("daredevil.jpg") 51.5% 36% / 220% auto no-repeat;box-shadow:0 0 0 2px var(--ink)}
 h2 span,em{color:var(--accent);font-style:normal}
 nav{gap:40px;margin-left:72px}
 nav a,.btn,.text,summary{font-size:16px;font-weight:600}
