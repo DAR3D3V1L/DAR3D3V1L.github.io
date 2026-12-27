@@ -15,9 +15,13 @@ function markSection() {
   const end = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
   const about = document.querySelector('#about').getBoundingClientRect().top
   const current = end && location.hash === '#about' && about >= 0 ? links.find(a => a.hash === '#about') : end ? links.at(-1) : links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top <= 150).pop()
-  links.forEach(a => a.classList.toggle('active', a === current))
+  for (const link of links) {
+    if (link === current && !link.hasAttribute('aria-current')) link.setAttribute('aria-current', 'location')
+    if (link !== current && link.hasAttribute('aria-current')) link.removeAttribute('aria-current')
+  }
 }
 addEventListener('scroll', markSection, {passive:true})
+addEventListener('resize', markSection)
 markSection()
 
 addEventListener('hashchange', markSection)
@@ -50,7 +54,7 @@ function scheduleSlide() {
   clearTimeout(timer)
   if (!inView || document.hidden || hovering || held || reducedMotion.matches ||
       projects.querySelector('details[open], :focus-visible') || dots.childElementCount < 2) return
-  timer = setTimeout(() => slide(1), 5000)
+  timer = setTimeout(() => slide(1), 2500)
 }
 function goToProject(index) {
   const left = cards[index].offsetLeft - cards[0].offsetLeft
