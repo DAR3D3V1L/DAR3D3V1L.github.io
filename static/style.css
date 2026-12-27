@@ -114,6 +114,9 @@ footer{font-size:12px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media(prefers-reduced-motion:reduce){.grid article{animation:none}.grid article:hover{transform:none;box-shadow:none}}
 
+.github-icon{fill:currentColor;stroke:none}
+.btn.resume{gap:8px}
+@media(max-width:370px){.btn.resume{padding:8px;gap:5px}}
 .tools{display:flex;align-items:center;gap:14px}
 .theme{display:grid;place-items:center;width:42px;height:42px;background:none;border:1px solid var(--line);color:inherit;border-radius:50%}
 .theme:hover{border-color:var(--ink)}
