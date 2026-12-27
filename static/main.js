@@ -132,6 +132,8 @@ if (cards.length > 1) {
 
 // Keep native gestures and clicks independent of the decoration.
 const bot = document.querySelector('#cursor-bot')
+const mouseSize = bot.width
+const touchSize = 32
 const canFollow = matchMedia('(prefers-reduced-motion: no-preference)')
 let x, y, targetX, targetY, frame, previous, idle
 function hideBot() {
@@ -145,7 +147,7 @@ function follow(time) {
   previous = time
   x += (targetX - x) * ease
   y += (targetY - y) * ease
-  const tilt = Math.max(-18, Math.min(18, (targetX - x) * .16))
+  const tilt = Math.max(-12, Math.min(12, (targetX - x) * .12))
   bot.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) rotate(' + tilt + 'deg)'
   frame = Math.hypot(targetX - x, targetY - y) > .2 ? requestAnimationFrame(follow) : 0
 }
@@ -164,7 +166,7 @@ function moveBot(left, top, size) {
     frame = requestAnimationFrame(follow)
   }
   clearTimeout(idle)
-  idle = setTimeout(hideBot, 1300)
+  idle = setTimeout(hideBot, 1000)
 }
 const coarse = matchMedia('(pointer: coarse)')
 let touchMode = coarse.matches
@@ -176,7 +178,9 @@ addEventListener('pointermove', event => {
   touchMode = false
   if (event.buttons) return hideBot()
   const {clientX: mx, clientY: my} = event
-  moveBot(mx + (mx + 75 < innerWidth ? 17 : -69), my + (my + 68 < innerHeight ? 10 : -62), 52)
+  const dx = mx + mouseSize + 23 < innerWidth ? 17 : -mouseSize - 17
+  const dy = my + mouseSize + 16 < innerHeight ? 10 : -mouseSize - 10
+  moveBot(mx + dx, my + dy, mouseSize)
 }, {passive:true})
 
 function trackTouch(event) {
@@ -186,7 +190,7 @@ function trackTouch(event) {
   if (!canFollow.matches || event.touches.length !== 1) return hideBot()
   const {clientX: tx, clientY: ty} = event.touches[0]
   // Stay above the fingertip, flipping below it near the top edge.
-  moveBot(tx - 19, ty > 90 ? ty - 82 : ty + 44, 38)
+  moveBot(tx - touchSize / 2, ty > touchSize + 50 ? ty - touchSize - 44 : ty + 44, touchSize)
 }
 for (const type of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) {
   addEventListener(type, trackTouch, {passive:true})
@@ -198,7 +202,7 @@ addEventListener('scroll', () => {
   // Coast with momentum, or start at the edge for scroll-only input.
   const active = bot.classList.contains('following')
   const top = (active ? targetY : innerHeight * .55) - delta * .22
-  moveBot(active ? targetX : innerWidth - 50, Math.max(76, Math.min(innerHeight - 60, top)), 38)
+  moveBot(active ? targetX : innerWidth - touchSize - 12, Math.max(76, Math.min(innerHeight - touchSize - 22, top)), touchSize)
 }, {passive:true})
 document.documentElement.addEventListener('pointerleave', event => {
   if (event.pointerType === 'mouse') hideBot()
@@ -206,7 +210,7 @@ document.documentElement.addEventListener('pointerleave', event => {
 addEventListener('blur', hideBot)
 addEventListener('resize', () => {
   if (!touchMode) hideBot()
-  else if (bot.classList.contains('following')) moveBot(targetX, targetY, 38)
+  else if (bot.classList.contains('following')) moveBot(targetX, targetY, touchSize)
 })
 canFollow.addEventListener('change', hideBot)
 
