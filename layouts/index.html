@@ -65,7 +65,7 @@
 <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
 <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
 </svg></button>
-<a class="resume btn" href="{{ .Site.Params.github }}">{{ partial "github-icon.html" . }}GitHub <svg aria-hidden="true"><use href="#up"/></svg></a>
+<a class="github-profile" href="{{ .Site.Params.github }}" aria-label="GitHub profile" title="GitHub">{{ partial "github-icon.html" . }}</a>
 <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle menu">☰</button></div>
 </div></header>
 <main>
@@ -81,15 +81,22 @@
 <a class="githubHandle" href="https://github.com/DAR3D3V1L" aria-label="DAR3D3V1L on GitHub"><span aria-hidden="true">&gt;_</span><span class="typedName">DAR3D3V1L</span></a>
 </div>
 </section>
-<section id="projects" class="wrap section">
-<div class="heading"><h2>Selected projects<span>.</span></h2><a class="text" href="{{ .Site.Params.github }}">GitHub <svg><use href="#up"/></svg></a></div>
-<div class="grid">{{ range (append .Site.Data.more .Site.Data.projects) }}
+<section id="projects" class="wrap section" aria-labelledby="projects-title" aria-roledescription="carousel">
+<div class="heading"><h2 id="projects-title">Selected projects<span>.</span></h2><a class="text" href="{{ .Site.Params.github }}">GitHub <svg><use href="#up"/></svg></a></div>
+<div id="project-track" tabindex="0" role="group" aria-label="Browse projects with the left and right arrow keys">{{ range (append .Site.Data.more .Site.Data.projects) }}
 <article>
 <div class="art {{ .art }}"><img src="{{ .art }}.svg" alt="" loading="lazy"></div>
 <div class="info"><h3><a href="{{ $.Site.Params.github }}/{{ .name }}">{{ .name }} <svg><use href="#up"/></svg></a></h3>
 <p>{{ .summary }}</p><ul>{{range .stack}}<li>{{ . }}</li>{{end}}</ul>
 <details><summary>Project notes</summary><p>{{ .detail }}</p></details></div>
-</article>{{ end }}</div></section>{{ partial "writing.html" . }}
+</article>{{ end }}</div>
+<div class="project-controls" hidden>
+<button aria-label="Previous project" aria-controls="project-track"><svg aria-hidden="true"><use href="#down"/></svg></button>
+<span class="project-count" aria-live="polite" aria-atomic="true"></span>
+<span class="project-progress" aria-hidden="true"></span>
+<button aria-label="Next project" aria-controls="project-track"><svg aria-hidden="true"><use href="#down"/></svg></button>
+</div>
+</section>{{ partial "writing.html" . }}
 </section>
 <section id="open-source" class="wrap section">
 <div class="heading"><h2>Open source<span>.</span></h2><a class="text" href="https://github.com/DAR3D3V1L?tab=overview">GitHub activity <svg><use href="#up"/></svg></a></div>

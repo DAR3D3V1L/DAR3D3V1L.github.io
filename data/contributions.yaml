@@ -1,18 +1,24 @@
+- project: DockSec
+  repository: OWASP/DockSec
+  title: "Fix YAML timestamp handling in security waiver expiration"
+  summary: "Identified and fixed a date validation bug that caused DockSec to crash when processing YAML timestamps in security waivers. Added regression tests covering multiple timestamp formats."
+  url: "https://github.com/OWASP/DockSec/pull/349"
+  stack: [Python, DevSecOps, Docker Security, Testing]
 - project: SafeAI
   repository: IkarusAILabs/SafeAI
-  title: "Document five missing security rules and add parity coverage"
-  summary: "Added rule documentation and parity testing so documented security behavior stays aligned with the implementation."
-  url: "https://github.com/IkarusAILabs/SafeAI/pull/405"
-  stack: [Security, Python, Testing]
-- project: SafeAI
-  repository: IkarusAILabs/SafeAI
-  title: "Add schema version to JSON scan reports"
-  summary: "Improved report compatibility by adding an explicit schema version to JSON scan output."
+  title: "Add schema versioning to JSON security scan reports"
+  summary: "Introduced schema versioning for JSON scan reports, helping downstream security tools identify report formats while preserving manifest integrity."
   url: "https://github.com/IkarusAILabs/SafeAI/pull/403"
-  stack: [Python, JSON, API design]
-- project: Workloom
-  repository: gauravsahu0105/Workloom
-  title: "Revise the README with detailed project information"
-  summary: "Improved the project documentation so contributors can understand the product, setup and technical direction faster."
-  url: "https://github.com/gauravsahu0105/Workloom/pull/1"
-  stack: [Documentation, Open Source, Collaboration]
+  stack: [Python, AI Security, JSON, Schema Design]
+- project: SafeAI
+  repository: IkarusAILabs/SafeAI
+  title: "Document five security rules and automate coverage checks"
+  summary: "Documented five missing security rules covering AI agent governance and infrastructure permissions. Added automated tests to detect future documentation gaps."
+  url: "https://github.com/IkarusAILabs/SafeAI/pull/405"
+  stack: [AI Security, Python, Pytest, Automation]
+- project: zap-extensions
+  repository: zaproxy/zap-extensions
+  title: "Improve PCAP import menu consistency in ZAP"
+  summary: "Corrected the PCAP and PCAPNG import menu label in ZAP's Import/Export extension and verified the change through a local development build."
+  url: "https://github.com/zaproxy/zap-extensions/pull/8013"
+  stack: [Application Security, ZAP, Gradle]
