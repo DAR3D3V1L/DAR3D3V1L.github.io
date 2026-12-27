@@ -33,6 +33,13 @@ markSection()
 
 addEventListener('hashchange', markSection)
 
+const pauseSkills = document.querySelector('.skills-toggle')
+pauseSkills.hidden = false
+pauseSkills.addEventListener('click', () => {
+  const paused = pauseSkills.closest('.skills').classList.toggle('paused')
+  pauseSkills.setAttribute('aria-label', paused ? 'Resume skill animation' : 'Pause skill animation')
+})
+
 const themeButton = document.querySelector('.theme')
 function syncButton() {
   const dark = document.documentElement.dataset.theme === 'dark'

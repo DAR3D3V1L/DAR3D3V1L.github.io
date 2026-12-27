@@ -1,0 +1,20 @@
+{{ $languages := slice "python-plain|Python" "java-plain|Java" "typescript-plain|TypeScript" "sql|SQL" "git-plain|Git" }}
+{{ $tools := slice "react-original|React" "fastapi-plain|FastAPI" "nextjs-plain|Next.js" "scikitlearn-plain|scikit-learn" }}
+<div class="skills">
+  <div class="skills-label">Skills
+    <button class="skills-toggle" type="button" hidden aria-label="Pause skill animation">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/><path d="M6 4l13 8-13 8Z"/></svg>
+    </button>
+  </div>
+  {{ range $row := slice $languages $tools }}
+  <div class="skill-row">
+    {{ range $copy := slice false true }}
+    <ul {{ if $copy }}aria-hidden="true"{{ end }}>
+      {{ range $row }}{{ $skill := split . "|" }}
+      <li><img src="skills/{{ index $skill 0 }}.svg" alt="" width="36" height="36">{{ index $skill 1 }}</li>
+      {{ end }}
+    </ul>
+    {{ end }}
+  </div>
+  {{ end }}
+</div>
