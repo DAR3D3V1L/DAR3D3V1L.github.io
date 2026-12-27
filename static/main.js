@@ -11,8 +11,14 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); toggle.focus() }
 })
 const links = [...nav.querySelectorAll('a')]
+const backTop = document.querySelector('.back-top')
+const ring = backTop.querySelector('circle')
+backTop.classList.add('floating')
 function markSection() {
-  const end = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+  const distance = document.documentElement.scrollHeight - innerHeight
+  const end = scrollY >= distance - 2
+  backTop.classList.toggle('visible', scrollY > innerHeight * .7)
+  ring.style.strokeDashoffset = 1 - Math.max(0, Math.min(1, scrollY / (distance || 1)))
   const about = document.querySelector('#about').getBoundingClientRect().top
   const current = end && location.hash === '#about' && about >= 0 ? links.find(a => a.hash === '#about') : end ? links.at(-1) : links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top <= 150).pop()
   for (const link of links) {
@@ -22,6 +28,7 @@ function markSection() {
 }
 addEventListener('scroll', markSection, {passive:true})
 addEventListener('resize', markSection)
+new ResizeObserver(markSection).observe(document.body)
 markSection()
 
 addEventListener('hashchange', markSection)
@@ -187,7 +194,7 @@ function trackTouch(event) {
   touchMode = true
   touching = event.touches.length > 0
   if (!touching) return
-  if (!canFollow.matches || event.touches.length !== 1) return hideBot()
+  if (!canFollow.matches || event.touches.length !== 1 || backTop.contains(event.target)) return hideBot()
   const {clientX: tx, clientY: ty} = event.touches[0]
   // Stay above the fingertip, flipping below it near the top edge.
   moveBot(tx - touchSize / 2, ty > touchSize + 50 ? ty - touchSize - 44 : ty + 44, touchSize)
