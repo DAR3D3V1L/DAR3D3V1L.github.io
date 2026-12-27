@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<title>Little red Daredevil robot</title>
+<defs>
+  <linearGradient id="shell" x2=".32" y2="1">
+    <stop stop-color="#ff6250"/><stop offset=".48" stop-color="#ed192c"/><stop offset="1" stop-color="#ac0623"/>
+  </linearGradient>
+  <linearGradient id="steel" x2="0" y2="1">
+    <stop stop-color="#fff"/><stop offset="1" stop-color="#a3b6cd"/>
+  </linearGradient>
+  <g id="arm" stroke="#210e1d" stroke-width="4" stroke-linejoin="round">
+    <path fill="#97223b" d="M50 85 32 77l-6 10 19 12Z"/>
+    <path fill="url(#steel)" d="m6 55 5-3 25 42-6 4Z"/>
+    <path fill="url(#shell)" d="M19 79q-1-7 7-8 7-2 10 6l-1 8q-8 7-13 0Z"/>
+    <path stroke="#ff8070" stroke-linecap="round" stroke-width="2.5" d="m24 77 4-2"/>
+  </g>
+</defs>
+<g stroke="#210e1d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#ff713c" d="M54 103Q54 116 64 125 74 114 74 103"/>
+  <path fill="#fff5a1" stroke="none" d="M59 106q0 7 5 13 5-7 5-13Z"/>
+  <use href="#arm"/><use href="#arm" transform="translate(128 0) scale(-1 1)"/>
+  <path fill="#4a3547" d="M51 93h26l-3 14H54Z"/>
+  <path fill="url(#shell)" d="M41 75h46l-5 21q-18 11-36 0Z"/>
+  <path d="M60 83h5q10 2 1 10h-8Z" stroke-width="3" stroke="#ffdad3" fill="none"/>
+  <rect x="15" y="40" width="98" height="26" rx="10" fill="#732139"/>
+  <path fill="url(#shell)" d="M21 49C21 26 40 15 64 15s43 11 43 34v5c0 19-17 27-43 27S21 73 21 54Z"/>
+  <path fill="url(#shell)" d="M28 32Q21 20 27 4q5 13 17 16M100 32q7-12 1-28-5 13-17 16"/>
+  <path d="M45 27q10-5 22-4" stroke="#ff9e8b" fill="none" stroke-width="4"/>
+  <path fill="#271323" d="M30 47Q31 37 44 40l20 6 20-6q13-3 14 7v4q-1 14-20 11l-14-3-14 3q-19 3-20-11Z"/>
+  <path stroke="none" fill="#fff8eb" d="M37 46q12 1 21 9-20 4-21-9Zm54 0q-12 1-21 9 20 4 21-9Z"/>
+  <path fill="#fff8eb" stroke-width="3" d="M51 66q14 4 26-1-12 17-26 1Z"/>
+</g>
+</svg>

@@ -88,6 +88,12 @@
 <details><summary>Project notes</summary><p>{{ .detail }}</p></details></div>
 </article>{{ end }}</div></section>{{ partial "writing.html" . }}
 </section>
+<section id="open-source" class="wrap section">
+<div class="heading"><h2>Open source<span>.</span></h2><a class="text" href="https://github.com/DAR3D3V1L?tab=overview">GitHub activity <svg><use href="#up"/></svg></a></div>
+<div class="contributions">{{ range .Site.Data.contributions }}
+<a class="contribution" href="{{ .url }}"><div><small>{{ .repository }} · Merged pull request</small><h3>{{ .title }}</h3><p>{{ .summary }}</p><ul>{{ range .stack }}<li>{{ . }}</li>{{ end }}</ul></div><svg aria-hidden="true"><use href="#up"/></svg></a>
+{{ end }}</div>
+</section>
 <section id="about" class="wrap section split"><h2>About me<span>.</span></h2>
 <div><p>I’m Devansh Prajapati, a computer science student at Galgotias University specializing in AI and machine learning. I graduate in May 2027.</p>
 <p>I like building tools that make software easier to understand. That’s what drew me to explaining algorithms with AlgoInspect and tracing AI agent decisions with TIGuard.</p>
@@ -97,6 +103,7 @@
 <section id="contact" class="wrap section">
 <h2>Get in touch<span>.</span></h2><p>I’m looking for software engineering internships in AI and backend development.</p>{{ partial "socials.html" . }}</section></main>
 <footer class="wrap">© {{ now.Year }} Devansh Prajapati<a href="#home">Back to top ↑</a></footer>
+<img id="cursor-bot" src="devil-bot.svg" width="52" height="52" alt="" aria-hidden="true" draggable="false" hidden>
 </body></html>
 
 

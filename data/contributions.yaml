@@ -1,0 +1,18 @@
+- project: SafeAI
+  repository: IkarusAILabs/SafeAI
+  title: "Document five missing security rules and add parity coverage"
+  summary: "Added rule documentation and parity testing so documented security behavior stays aligned with the implementation."
+  url: "https://github.com/IkarusAILabs/SafeAI/pull/405"
+  stack: [Security, Python, Testing]
+- project: SafeAI
+  repository: IkarusAILabs/SafeAI
+  title: "Add schema version to JSON scan reports"
+  summary: "Improved report compatibility by adding an explicit schema version to JSON scan output."
+  url: "https://github.com/IkarusAILabs/SafeAI/pull/403"
+  stack: [Python, JSON, API design]
+- project: Workloom
+  repository: gauravsahu0105/Workloom
+  title: "Revise the README with detailed project information"
+  summary: "Improved the project documentation so contributors can understand the product, setup and technical direction faster."
+  url: "https://github.com/gauravsahu0105/Workloom/pull/1"
+  stack: [Documentation, Open Source, Collaboration]
