@@ -71,19 +71,21 @@ article{border:2px solid;border-radius:20px;overflow:hidden;background:#fffdf8}
 .info details{margin-top:auto}
 .info h3{font-size:28px}
 .info p{font-size:16px;line-height:1.45}
-.project-controls:not([hidden]){display:flex;align-items:center;gap:16px;margin-top:18px}
-.project-controls button{display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:50%;background:none;color:inherit;width:44px;height:44px}
+.project-controls:not([hidden]){display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px}
+.project-controls button{display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:inherit;width:30px;height:44px}
+.project-controls>button{width:44px;border:1.5px solid var(--ink)}
 .project-controls button:first-child svg{transform:rotate(90deg)}
 .project-controls button:last-child svg{transform:rotate(-90deg)}
-.project-controls button:disabled{opacity:.35;cursor:default}
-.project-count{font:bold 14px monospace;white-space:nowrap}
-.project-progress{flex:1;background:var(--line);height:4px;border-radius:4px}
-.project-progress::before{content:"";display:block;width:var(--progress);height:100%;background:var(--accent);border-radius:inherit}
+.project-dots{display:flex}
+.project-dots button::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.3;transition:transform .2s,opacity .2s,background .2s}
+.project-dots button[aria-current=true]::before{background:var(--accent);opacity:1;transform:scale(1.45)}
 @media(hover:hover){
-  .project-controls button:enabled:hover{background:var(--accent);color:#19191e}
+  .project-controls>button:hover{background:var(--accent);color:#19191e}
+  .project-dots button:hover::before{opacity:1}
   #project-track article:hover img{transform:scale(1.035)}
 }
-@media(prefers-reduced-motion:no-preference){#project-track{scroll-behavior:smooth}.project-progress::before{transition:width .25s}}
+@media(prefers-reduced-motion:no-preference){#project-track{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){.project-dots button::before{transition:none}}
 @media(max-width:730px){
   #project-track{grid-auto-columns:100%;gap:16px}
   #projects .heading{margin-bottom:18px}

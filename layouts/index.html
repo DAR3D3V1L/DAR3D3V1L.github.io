@@ -92,8 +92,7 @@
 </article>{{ end }}</div>
 <div class="project-controls" hidden>
 <button aria-label="Previous project" aria-controls="project-track"><svg aria-hidden="true"><use href="#down"/></svg></button>
-<span class="project-count" aria-live="polite" aria-atomic="true"></span>
-<span class="project-progress" aria-hidden="true"></span>
+<div class="project-dots" role="group" aria-label="Choose projects"></div>
 <button aria-label="Next project" aria-controls="project-track"><svg aria-hidden="true"><use href="#down"/></svg></button>
 </div>
 </section>{{ partial "writing.html" . }}

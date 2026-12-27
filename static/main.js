@@ -41,28 +41,48 @@ const track = document.querySelector('#project-track')
 const cards = [...track.children]
 const controls = document.querySelector('.project-controls')
 const [back, next] = controls.querySelectorAll('button')
-const count = controls.querySelector('.project-count')
-const progress = controls.querySelector('.project-progress')
-function projectStep() {
-  return cards[1].offsetLeft - cards[0].offsetLeft
+const projects = document.querySelector('#projects')
+const dots = controls.querySelector('.project-dots')
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+let timer, hovering = false, held = false, inView = false
+let first = 0
+function scheduleSlide() {
+  clearTimeout(timer)
+  if (!inView || document.hidden || hovering || held || reducedMotion.matches ||
+      projects.querySelector('details[open], :focus-visible') || dots.childElementCount < 2) return
+  timer = setTimeout(() => slide(1), 5000)
 }
-function updateProjects() {
-  const step = projectStep()
-  const first = Math.round(track.scrollLeft / step)
-  const last = Math.min(cards.length, first + Math.round(track.clientWidth / step))
-  const range = last === first + 1 ? String(last) : (first + 1) + '–' + last
-  const label = range + ' / ' + cards.length
-  if (count.textContent === label) return
-  count.textContent = label
-  back.disabled = first === 0
-  next.disabled = last === cards.length
-  progress.style.setProperty('--progress', last / cards.length * 100 + '%')
-  cards.forEach((card, i) => {
-    if (i < first || i >= last) card.querySelector('details').open = false
-  })
+function goToProject(index) {
+  const left = cards[index].offsetLeft - cards[0].offsetLeft
+  track.scrollTo({left})
+  scheduleSlide()
 }
 function slide(direction) {
-  track.scrollBy({left: direction * projectStep()})
+  const total = dots.childElementCount
+  goToProject((first + direction + total) % total)
+}
+function updateProjects() {
+  const step = cards[1].offsetLeft - cards[0].offsetLeft
+  const visible = Math.max(1, Math.round(track.clientWidth / step))
+  const positions = cards.length - visible + 1
+  const current = Math.max(0, Math.min(positions - 1, Math.round(track.scrollLeft / step)))
+  if (positions !== dots.childElementCount) {
+    dots.replaceChildren()
+    for (let i = 0; i < positions; i++) {
+      const dot = document.createElement('button')
+      const names = cards.slice(i, i + visible).map(card => card.querySelector('h3').textContent.trim())
+      dot.setAttribute('aria-label', 'Show ' + names.join(' and '))
+      dot.setAttribute('aria-controls', track.id)
+      dot.onclick = () => goToProject(i)
+      dots.append(dot)
+    }
+    scheduleSlide()
+  } else if (current === first) return
+  first = current
+  Array.from(dots.children).forEach((dot, i) => dot.setAttribute('aria-current', String(i === first)))
+  cards.forEach((card, i) => {
+    if (i < first || i >= first + visible) card.querySelector('details').open = false
+  })
 }
 if (cards.length > 1) {
   controls.hidden = false
@@ -77,6 +97,33 @@ if (cards.length > 1) {
   track.addEventListener('scroll', updateProjects, {passive:true})
   new ResizeObserver(updateProjects).observe(track)
   updateProjects()
+
+  // Touch browsers can keep :hover active long after a tap.
+  projects.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse') return
+    hovering = true
+    scheduleSlide()
+  })
+  projects.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'mouse') return
+    hovering = false
+    scheduleSlide()
+  })
+  for (const type of ['touchstart', 'touchend', 'touchcancel']) {
+    projects.addEventListener(type, event => {
+      held = event.touches.length > 0
+      scheduleSlide()
+    }, {passive:true})
+  }
+  projects.addEventListener('focusin', scheduleSlide)
+  projects.addEventListener('focusout', scheduleSlide)
+  projects.addEventListener('toggle', scheduleSlide, true)
+  document.addEventListener('visibilitychange', scheduleSlide)
+  reducedMotion.addEventListener('change', scheduleSlide)
+  new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= .5
+    scheduleSlide()
+  }, {threshold:.5}).observe(track)
 }
 
 // Keep native gestures and clicks independent of the decoration.
