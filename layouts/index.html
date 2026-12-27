@@ -99,8 +99,13 @@
 </section>
 <section id="open-source" class="wrap section">
 <div class="heading"><h2>Open source<span>.</span></h2><a class="text" href="https://github.com/DAR3D3V1L?tab=overview">GitHub activity <svg><use href="#up"/></svg></a></div>
-<div class="contributions">{{ range .Site.Data.contributions }}
-<a class="contribution" href="{{ .url }}"><div><small>{{ .repository }} · Merged pull request</small><h3>{{ .title }}</h3><p>{{ .summary }}</p><ul>{{ range .stack }}<li>{{ . }}</li>{{ end }}</ul></div><svg aria-hidden="true"><use href="#up"/></svg></a>
+<div class="contributions">{{ range $i, $pr := .Site.Data.contributions }}
+<a class="contribution" href="{{ .url }}" style="--order:{{ $i }}">
+<div class="pr-line">{{ partial "github-icon.html" . }}{{ .repository }} <span>#{{ path.Base .url }}</span>
+<svg aria-hidden="true" class="pr-arrow"><use href="#up"/></svg></div>
+<div class="pr-body"><h3>{{ .title }}</h3><p>{{ .summary }}</p>
+<ul>{{ range .stack }}<li>{{ . }}</li>{{ end }}</ul>
+<small><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="15" r="3"/><path d="M6 8v8M6 8q1 7 9 7"/></svg>Merged pull request</small></div></a>
 {{ end }}</div>
 </section>
 <section id="about" class="wrap section split"><h2>About me<span>.</span></h2>
