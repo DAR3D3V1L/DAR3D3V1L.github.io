@@ -3,20 +3,28 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.check.outputs.deploy }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Install YAML reader
+        run: python3 -m pip install --only-binary=PyYAML PyYAML==6.0.3
+      - name: Refresh listed contributions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/contribution_status.py > data/contributionStatus.json
       - name: Install Hugo
         run: |
           base=https://github.com/gohugoio/hugo/releases/download/v0.147.9
@@ -25,13 +33,29 @@ jobs:
           curl -fsSLO "$base/hugo_0.147.9_checksums.txt"
           grep " $archive$" hugo_0.147.9_checksums.txt | sha256sum --check
           tar -xzf "$archive" hugo
-      - uses: actions/configure-pages@v5
       - run: ./hugo --minify
+      - name: Skip unchanged scheduled deployments
+        id: check
+        run: |
+          deploy=true
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            curl -fsSL --retry 3 --max-time 30 https://dar3d3v1l.github.io/ -o "$RUNNER_TEMP/live.html"
+            if cmp -s public/index.html "$RUNNER_TEMP/live.html"; then
+              deploy=false
+            fi
+          fi
+          echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
+        if: steps.check.outputs.deploy == 'true'
         with:
           path: public
   publish:
     needs: build
+    if: needs.build.outputs.deploy == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages

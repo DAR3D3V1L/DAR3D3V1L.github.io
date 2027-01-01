@@ -100,19 +100,20 @@
 <section id="open-source" class="wrap section">
 <div class="heading"><h2>Open source<span>.</span></h2><a class="text" href="https://github.com/DAR3D3V1L?tab=overview">GitHub activity <svg><use href="#up"/></svg></a></div>
 <div class="contributions">{{ range $i, $pr := .Site.Data.contributions }}
+{{ $state := index ($.Site.Data.contributionStatus | default dict) .url | default . }}
 <div class="contribution" style="--order:{{ $i }}">
 <a class="pr-line" href="{{ .url }}" aria-label="{{ .repository }} {{ .label | default "Pull Request" }} #{{ path.Base .url }}: {{ .title }}">{{ partial "github-icon.html" . }}<span class="repo-name">{{ .repository }}</span> <span class="pr-number">#{{ path.Base .url }}</span>
 <svg aria-hidden="true" class="pr-arrow"><use href="#up"/></svg></a>
 <div class="pr-body"><h3>{{ .title }}</h3><p>{{ .summary }}</p>
 <ul>{{ range .stack }}<li>{{ . }}</li>{{ end }}</ul>
-{{ if .related }}
-<div class="pr-meta"><small>{{ .status }}</small>
-<div class="pr-links">{{ range slice . .related }}
-<a href="{{ .url }}">{{ .label }} #{{ path.Base .url }} <svg aria-hidden="true"><use href="#up"/></svg></a>
-{{ end }}</div></div>
-{{ else }}
-<small><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="15" r="3"/><path d="M6 8v8M6 8q1 7 9 7"/></svg>Merged <time datetime="{{ .merged }}">{{ time.Format "2 Jan 2006" .merged }}</time></small>
-{{ end }}</div></div>
+<div class="pr-meta">
+<small>{{ if $state.merged }}<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="15" r="3"/><path d="M6 8v8M6 8q1 7 9 7"/></svg>Merged <time datetime="{{ $state.merged }}">{{ time.Format "2 Jan 2006" $state.merged }}</time>{{ else }}{{ $state.status }}{{ end }}</small>
+{{ with .related }}
+<div class="pr-links">
+<a href="{{ $pr.url }}">{{ $pr.label }} #{{ path.Base $pr.url }} <svg aria-hidden="true"><use href="#up"/></svg></a>
+<a href="{{ .url }}">{{ $state.relatedLabel | default .label }} #{{ path.Base .url }} <svg aria-hidden="true"><use href="#up"/></svg></a>
+</div>
+{{ end }}</div></div></div>
 {{ end }}</div>
 </section>
 <section id="about" class="wrap section split"><h2>About me<span>.</span></h2>
