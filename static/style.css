@@ -213,14 +213,16 @@ footer{font-size:12px}
 .post{grid-template-columns:120px 1fr 24px}
 .post time{font-size:15px;font-variant-numeric:tabular-nums}
 .post h3{font-size:24px;line-height:1.28;letter-spacing:-.035em}
-.contributions{--strip:68px;--inset:100px;display:flex;flex-direction:column;gap:24px;isolation:isolate}
+.contributions{--strip:60px;--inset:100px;display:flex;flex-direction:column;gap:24px;isolation:isolate}
 .contribution{--card:#bde1f8;--type:#102e49;display:block;position:relative;background:var(--card);color:var(--type);border:2px solid;border-radius:26px;padding:0 32px 28px;box-shadow:0 5px 0 var(--type)}
 .contribution:nth-child(4n+2){--card:#e9c4f5;--type:#42194c}
 .contribution:nth-child(4n+3){--card:#ffcf99;--type:#4a240b}
 .contribution:nth-child(4n){--card:#c6e997;--type:#203d15}
+.contribution:nth-child(6n){--card:#ffb6a5;--type:#50201e}
+.contribution:nth-child(5n){--card:#aee5d8;--type:#123f36}
 .pr-line,.contribution small{display:flex;align-items:center;gap:10px;font-weight:bold}
 .pr-line{height:var(--strip);font-size:17px;letter-spacing:-.025em}
-.pr-line span{opacity:.72;font:600 .85em monospace}
+.pr-line .pr-number{opacity:.72;font:600 .85em monospace}
 .pr-arrow{margin-left:auto;width:38px;height:38px;padding:8px;border:1.5px solid;border-radius:50%}
 .pr-body{border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);padding-top:20px}
 .pr-body h3{font-size:clamp(26px,3vw,40px);line-height:1.08;margin-bottom:12px;max-width:36ch;text-wrap:balance}
@@ -229,9 +231,18 @@ footer{font-size:12px}
 .contribution .pr-body li{border-color:currentColor;border-radius:20px;padding:4px 12px;background:#fff3}
 .contribution small{font-size:14px;gap:7px}
 .contribution small svg{width:16px;height:16px}
-a.contribution:hover{transform:none}
+.pr-line::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.contribution .pr-line:hover{transform:none}
+.pr-line svg{flex-shrink:0}
+.repo-name{overflow-wrap:anywhere;text-wrap:balance;line-height:1.2}
+.pr-meta,.pr-links,.pr-links a{display:flex;align-items:center;flex-wrap:wrap}
+.pr-meta{justify-content:space-between;gap:8px 18px}
+.pr-links{gap:4px 16px;font-size:14px;font-weight:650}
+.pr-links a{position:relative;gap:4px;min-height:32px}
+.pr-links a:hover{text-decoration:underline;text-underline-offset:4px}
+.pr-links svg{width:15px;height:15px}
 .contribution:hover .pr-arrow{color:var(--card);background:var(--type);border-color:var(--type)}
-.contribution:focus-visible{z-index:1;outline:3px solid var(--accent);outline-offset:3px}
+.contribution:has(:focus-visible){z-index:1;outline:3px solid var(--accent);outline-offset:3px}
 @media(max-width:730px){
   .contributions{--strip:52px;--inset:80px;gap:16px}
   .contribution{padding:0 15px 18px;border-radius:18px}
@@ -243,9 +254,10 @@ a.contribution:hover{transform:none}
   .pr-body p{font-size:15px}
   .pr-body ul{margin:14px 0;gap:6px}
   .contribution .pr-body li{font-size:12px;padding:3px 8px}
-  .contribution small{font-size:12px}
+  .contribution small,.pr-links{font-size:12px}
+  .pr-links{column-gap:12px}
 }
-@media(prefers-reduced-motion:no-preference) and (min-height:640px){
+@media(prefers-reduced-motion:no-preference) and (min-height:720px){
   .contribution{position:sticky;top:calc(var(--inset) + var(--order) * var(--strip))}
 }
 .post:hover h3{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px}
